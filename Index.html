@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L.I.M.E. — Forbidden Artifact Dossier</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --flesh: #c0724a;
+    --flesh-light: #d98d5e;
+    --flesh-dark: #7a3a1e;
+    --bone: #d4c5a0;
+    --bone-light: #ede2c4;
+    --parchment: #1a1108;
+    --parchment-mid: #120d05;
+    --parchment-dark: #0a0702;
+    --ink: #e8d5b0;
+    --ink-dim: #a89060;
+    --ink-pale: #7a6540;
+    --acid-green: #5a8a2a;
+    --acid-bright: #7bc42e;
+    --rust: #8b3a1a;
+    --gold: #c9902a;
+    --gold-light: #e8b840;
+    --crimson: #8b1a1a;
+    --crimson-bright: #c02020;
+    --mech-grey: #2a2a2a;
+    --sinew: #8a5a3a;
+    --necrotic: #3a1a5a;
+    --necrotic-bright: #6a3a9a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* Global overflow protection */
+  * {
+    min-width: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    position: relative;
+    background:
+      radial-gradient(circle at top, rgba(201,144,42,0.08), transparent 32%),
+      radial-gradient(circle at 50% 0%, rgba(192,114,74,0.10), transparent 26%),
+      #000;
+    font-family: 'EB Garamond', serif;
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at center, transparent 45%, rgba(0,0,0,0.42) 100%),
+      linear-gradient(180deg, rgba(255,255,255,0.03), transparent 18%, transparent 82%, rgba(255,255,255,0.02));
+    mix-blend-mode: screen;
+    opacity: 0.35;
+    z-index: 0;
+  }
+
+  /* ===== COVER PAGE ===== */
+  .cover {
+    min-height: 100vh;
+    width: 100%;
+    background: radial-gradient(ellipse at center, #0d0905 0%, #000 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: clamp(48px, 7vw, 80px) clamp(20px, 5vw, 40px);
+    border-bottom: 3px solid var(--flesh-dark);
+    z-index: 1;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(90,30,5,0.04) 40px, rgba(90,30,5,0.04) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(90,30,5,0.04) 40px, rgba(90,30,5,0.04) 41px);
+    pointer-events: none;
+  }
+
+  .cover-sigma-stamp {
+    position: absolute;
+    top: 40px;
+    right: 60px;
+    border: 3px solid var(--crimson-bright);
+    color: var(--crimson-bright);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 6px 12px;
+    transform: rotate(12deg);
+    opacity: 0.85;
+    text-transform: uppercase;
+  }
+
+  .cover-classification {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--crimson-bright);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0.9;
+  }
+
+  .cover-ornament {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto 12px;
+  }
+
+  .cover-main-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    color: var(--bone-light);
+    text-align: center;
+    letter-spacing: 8px;
+    line-height: 1;
+    text-shadow:
+      0 0 40px rgba(192,114,74,0.6),
+      0 0 80px rgba(192,114,74,0.2);
+    margin-bottom: 8px;
+  }
+
+  .cover-subtitle-acronym {
+    font-family: 'EB Garamond', serif;
+    font-size: clamp(12px, 2vw, 16px);
+    font-style: italic;
+    color: var(--ink-dim);
+    text-align: center;
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+  }
+
+  .cover-illustration {
+    width: min(92vw, 560px);
+    max-width: 560px;
+    margin: 20px auto 30px;
+    filter: drop-shadow(0 16px 34px rgba(0,0,0,0.45));
+  }
+
+  .cover-illustration svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .cover-weapon-class {
+    display: flex;
+    gap: 12px 18px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 20px 0 10px;
+  }
+
+  .cover-tag {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--bone);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--flesh-dark);
+    padding-bottom: 4px;
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  .cover-tag span {
+    color: var(--gold-light);
+  }
+
+  .cover-divider-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, rgba(90,30,5,0.3));
+  }
+
+  /* ===== PAGE LAYOUT ===== */
+  .page {
+    max-width: 980px;
+    width: calc(100% - 24px);
+    margin: 18px auto;
+    padding: clamp(44px, 6vw, 84px) clamp(20px, 5vw, 60px);
+    position: relative;
+    border-bottom: 1px solid rgba(192,114,74,0.15);
+    border-radius: 24px;
+    overflow: hidden;
+    overflow-x: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.28);
+    z-index: 1;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .page:hover {
+    transform: translateY(-2px);
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 0; right: 0;
+    background:
+      radial-gradient(ellipse at 10% 20%, rgba(90,30,5,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(30,5,80,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* left/right margin lines */
+  .page::after {
+    content: '';
+    position: absolute;
+    inset: 28px 24px;
+    border-left: 1px solid rgba(192,114,74,0.08);
+    border-right: 1px solid rgba(192,114,74,0.08);
+    pointer-events: none;
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  .section-header {
+    text-align: center;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .section-header,
+  .stat-block,
+  .classification-box,
+  .corruption-block,
+  .dm-warning-box,
+  .badass-banner {
+    overflow: hidden;
+    overflow-x: hidden;
+  }
+
+  .section-header {
+    padding-inline: 8px;
+  }
+
+  .lore-text,
+  .property-line,
+  .hit-effect-text,
+  .evo-ability,
+  .corruption-text,
+  .dm-text,
+  .dm-list li,
+  .class-value,
+  .stat-block-type {
+    overflow-wrap: anywhere;
+    word-break: normal;
+    hyphens: auto;
+  }
+
+  p, div, span {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .section-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: var(--flesh);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(22px, 4vw, 36px);
+    font-weight: 700;
+    color: var(--bone-light);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .ornament-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    margin: 12px 0;
+  }
+
+  .ornament-line::before,
+  .ornament-line::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--flesh-dark), transparent);
+    max-width: 200px;
+  }
+
+  .ornament-diamond {
+    width: 8px;
+    height: 8px;
+    background: var(--flesh);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ===== STAT BLOCK ===== */
+  .stat-block {
+    background: linear-gradient(135deg, rgba(26,17,8,0.98) 0%, rgba(18,10,4,0.98) 100%);
+    border: 1px solid var(--flesh-dark);
+    border-top: 3px solid var(--flesh);
+    border-bottom: 3px solid var(--flesh);
+    padding: clamp(20px, 4vw, 32px);
+    position: relative;
+    margin: 32px 0;
+    border-radius: 18px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), 0 10px 30px rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+  }
+
+  .stat-block::before {
+    content: '';
+    position: absolute;
+    top: 6px; bottom: 6px;
+    left: 0; right: 0;
+    border-top: 1px solid rgba(192,114,74,0.3);
+    border-bottom: 1px solid rgba(192,114,74,0.3);
+    pointer-events: none;
+  }
+
+  .stat-block-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--bone-light);
+    margin-bottom: 4px;
+  }
+
+  .stat-block-type {
+    font-family: 'EB Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--ink-dim);
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--flesh-dark);
+    padding-bottom: 16px;
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 10px;
+    text-align: center;
+    margin: 24px 0;
+    padding: 16px 0;
+    border-top: 1px solid rgba(192,114,74,0.2);
+    border-bottom: 1px solid rgba(192,114,74,0.2);
+  }
+
+  .stat-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .stat-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--flesh);
+    text-transform: uppercase;
+  }
+
+  .stat-value {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 22px;
+    color: var(--bone-light);
+    line-height: 1;
+  }
+
+  .stat-modifier {
+    font-family: 'EB Garamond', serif;
+    font-size: 13px;
+    color: var(--ink-dim);
+  }
+
+  .property-line {
+    display: flex;
+    gap: 8px;
+    margin: 8px 0;
+    font-size: clamp(13px, 1.4vw, 15px);
+    line-height: 1.7;
+    color: var(--ink);
+    flex-wrap: wrap;
+    align-items: baseline;
+    max-width: 70ch;
+  }
+
+  .property-line strong {
+    font-weight: 600;
+    color: var(--bone);
+    font-style: italic;
+    white-space: nowrap;
+  }
+
+  .red-rule {
+    height: 2px;
+    background: linear-gradient(to right, var(--flesh-dark), var(--flesh), var(--flesh-dark));
+    margin: 20px 0;
+    opacity: 0.6;
+  }
+
+  /* ===== LORE / BODY TEXT ===== */
+  .lore-text {
+    font-size: clamp(13px, 1.4vw, 15px);
+    line-height: 1.7;
+    color: var(--ink);
+    margin-bottom: 20px;
+    max-width: 70ch;
+  }
+
+  .lore-text + .lore-text {
+    text-indent: 2em;
+  }
+
+  .lore-pullquote {
+    border-left: 3px solid var(--flesh);
+    padding: 12px 24px;
+    margin: 32px 0;
+    background: rgba(192,114,74,0.05);
+  }
+
+  .lore-pullquote p {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--bone);
+    line-height: 1.7;
+  }
+
+  .lore-pullquote cite {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    font-style: normal;
+    color: var(--ink-pale);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ===== CLASSIFICATION BOX ===== */
+  .classification-box {
+    border: 2px solid var(--crimson);
+    background: rgba(139,26,26,0.06);
+    padding: 32px;
+    margin: 32px 0;
+    position: relative;
+  }
+
+  .classification-box::before {
+    content: 'ΣIGMA·CLASS FORBIDDEN ARTIFACT';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--parchment-dark);
+    padding: 2px 16px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--crimson-bright);
+    white-space: nowrap;
+  }
+
+  .class-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+
+  .class-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .class-key {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--crimson);
+    text-transform: uppercase;
+  }
+
+  .class-value {
+    font-family: 'EB Garamond', serif;
+    font-size: 15px;
+    color: var(--bone);
+  }
+
+  .danger-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(139,26,26,0.3);
+    flex-wrap: wrap;
+  }
+
+  .danger-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--crimson);
+    white-space: nowrap;
+  }
+
+  .danger-pips {
+    display: flex;
+    gap: 4px;
+  }
+
+  .pip {
+    width: 20px;
+    height: 10px;
+    background: var(--crimson-bright);
+  }
+
+  .pip.empty {
+    background: rgba(139,26,26,0.2);
+    border: 1px solid rgba(139,26,26,0.4);
+  }
+
+  /* ===== HIT EFFECTS ===== */
+  .hit-effect-card {
+    border: 1px solid rgba(90,138,42,0.4);
+    background: rgba(58,26,90,0.08);
+    padding: 24px;
+    margin: 20px 0;
+    position: relative;
+  }
+
+  .hit-effect-card.acid {
+    border-color: rgba(90,138,42,0.4);
+    background: rgba(30,60,5,0.08);
+  }
+
+  .hit-effect-card.paralysis {
+    border-color: rgba(90,58,154,0.4);
+    background: rgba(58,26,90,0.08);
+  }
+
+  .hit-effect-trigger {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--acid-bright);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .hit-effect-card.paralysis .hit-effect-trigger {
+    color: var(--necrotic-bright);
+  }
+
+  .hit-effect-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 18px;
+    color: var(--bone-light);
+    margin-bottom: 12px;
+  }
+
+  .hit-effect-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  .dc-badge {
+    display: inline-block;
+    background: rgba(90,138,42,0.2);
+    border: 1px solid var(--acid-green);
+    color: var(--acid-bright);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 2px 8px;
+    margin-right: 4px;
+  }
+
+  .hit-effect-card.paralysis .dc-badge {
+    background: rgba(90,58,154,0.2);
+    border-color: var(--necrotic-bright);
+    color: #9a6acc;
+  }
+
+  /* ===== EVOLUTION TREE ===== */
+  .evolution-tree {
+    margin: 32px 0;
+  }
+
+  .evo-stage {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 2px;
+    position: relative;
+    align-items: flex-start;
+  }
+
+  .evo-stage::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 72px;
+    width: 2px;
+    height: calc(100% + 2px);
+    background: linear-gradient(to bottom, var(--flesh-dark), transparent);
+  }
+
+  .evo-stage:last-child::before {
+    display: none;
+  }
+
+  .evo-number {
+    width: 58px;
+    height: 58px;
+    border: 2px solid var(--flesh-dark);
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 20px;
+    color: var(--flesh-light);
+    background: rgba(26,17,8,0.95);
+    position: relative;
+    z-index: 2;
+  }
+
+  .evo-stage.omega .evo-number {
+    border-color: var(--gold);
+    color: var(--gold-light);
+    width: 70px;
+    height: 70px;
+    font-size: 26px;
+    box-shadow: 0 0 20px rgba(201,144,42,0.3);
+  }
+
+  .evo-content {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 20px;
+    background: rgba(26,17,8,0.6);
+    border: 1px solid rgba(192,114,74,0.12);
+    border-left: 3px solid var(--flesh-dark);
+    margin-bottom: 24px;
+  }
+
+  .evo-stage.omega .evo-content {
+    border-left-color: var(--gold);
+    background: rgba(20,12,0,0.8);
+    box-shadow: inset 0 0 30px rgba(201,144,42,0.05);
+  }
+
+  .evo-stage-name {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--bone);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .evo-flavor {
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-pale);
+    margin-bottom: 10px;
+  }
+
+  .evo-bonuses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .evo-bonus-pill {
+    background: rgba(90,30,5,0.3);
+    border: 1px solid rgba(192,114,74,0.3);
+    color: var(--flesh-light);
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    text-transform: uppercase;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .evo-ability {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .evo-ability strong {
+    color: var(--bone);
+    font-weight: 600;
+  }
+
+  .evo-requirement {
+    font-size: 12px;
+    color: var(--crimson-bright);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 10px;
+    opacity: 0.8;
+  }
+
+  /* ===== CORRUPTION MECHANICS ===== */
+  .corruption-block {
+    border: 1px solid rgba(90,58,154,0.4);
+    border-left: 3px solid var(--crimson-bright);
+    background: rgba(15,5,25,0.6);
+    padding: 28px;
+    padding-left: 16px;
+    margin: 20px 0;
+    transition: transform 0.25s ease;
+  }
+
+  .corruption-block:hover {
+    transform: translateY(-2px);
+  }
+
+  .corruption-title {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--necrotic-bright);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .corruption-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 20px;
+    color: var(--bone-light);
+    margin-bottom: 16px;
+  }
+
+  .corruption-text {
+    font-size: clamp(13px, 1.4vw, 15px);
+    line-height: 1.7;
+    color: var(--ink);
+    max-width: 70ch;
+  }
+
+  .puppet-stat-block {
+    background: rgba(58,26,90,0.1);
+    border: 1px solid rgba(90,58,154,0.3);
+    padding: 16px 20px;
+    margin-top: 16px;
+  }
+
+  .puppet-stat-block p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ink-dim);
+  }
+
+  /* ===== DM NOTES ===== */
+  .dm-warning-box {
+    background: rgba(26,8,0,0.8);
+    border: 2px solid var(--gold);
+    padding: 28px;
+    margin: 28px 0;
+    position: relative;
+  }
+
+  .dm-warning-box::before {
+    content: '⚠ DM WARNING';
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    background: var(--parchment-dark);
+    padding: 0 12px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold-light);
+  }
+
+  .dm-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  .dm-text + .dm-text {
+    margin-top: 12px;
+  }
+
+  .dm-list {
+    list-style: none;
+    margin: 12px 0;
+  }
+
+  .dm-list li {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink);
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  .dm-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* ===== BONUS MECHANICS ===== */
+  .badass-banner {
+    text-align: center;
+    padding: 24px;
+    border: 1px solid var(--gold);
+    margin: 28px 0;
+    background: rgba(201,144,42,0.04);
+    position: relative;
+  }
+
+  .badass-banner::before {
+    content: '';
+    position: absolute;
+    top: 4px; bottom: 4px; left: 4px; right: 4px;
+    border: 1px solid rgba(201,144,42,0.2);
+    pointer-events: none;
+  }
+
+  .badass-number {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 56px;
+    color: var(--gold-light);
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(232,184,64,0.4);
+  }
+
+  .badass-label {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .badass-desc {
+    font-size: 14px;
+    color: var(--ink-dim);
+    margin-top: 10px;
+    font-style: italic;
+  }
+
+  /* ===== FOOTER ===== */
+  .page-footer {
+    text-align: center;
+    padding: 24px;
+    border-top: 1px solid rgba(192,114,74,0.15);
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--ink-pale);
+    text-transform: uppercase;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #000; }
+  ::-webkit-scrollbar-thumb { background: var(--flesh-dark); border-radius: 0; }
+
+  svg, canvas, video, iframe, img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ===== UTILS ===== */
+  .gold { color: var(--gold-light); }
+  .flesh { color: var(--flesh-light); }
+  .bone { color: var(--bone-light); }
+  .crimson { color: var(--crimson-bright); }
+  .acid { color: var(--acid-bright); }
+  .necrotic { color: #9a6acc; }
+  .dimmed { color: var(--ink-pale); font-style: italic; }
+  .upper { text-transform: uppercase; letter-spacing: 2px; font-family: 'Cinzel', serif; font-size: 12px; }
+  .mt-32 { margin-top: 32px; }
+  .mb-32 { margin-bottom: 32px; }
+
+  @media (max-width: 900px) {
+    .cover-sigma-stamp {
+      top: 18px;
+      right: 18px;
+      transform: rotate(8deg);
+      letter-spacing: 2px;
+    }
+
+    .page {
+      width: calc(100% - 18px);
+      margin: 12px auto;
+      border-radius: 20px;
+    }
+
+    .stat-row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cover {
+      min-height: auto;
+      padding-top: 72px;
+      padding-bottom: 56px;
+    }
+
+    .cover-classification {
+      letter-spacing: 3px;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .cover-main-title {
+      letter-spacing: 4px;
+    }
+
+    .cover-weapon-class {
+      gap: 10px 12px;
+    }
+
+    .cover-tag {
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .page {
+      padding: 36px 16px;
+      width: calc(100% - 10px);
+      border-radius: 18px;
+    }
+
+    .page::after {
+      inset: 18px 14px;
+    }
+
+    .stat-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .class-grid {
+      grid-template-columns: 1fr;
+      gap: 14px 18px;
+    }
+
+    .evo-stage {
+      gap: 14px;
+      flex-direction: column;
+    }
+
+    .evo-number {
+      width: 48px;
+      height: 48px;
+      font-size: 32px;
+    }
+
+    .evo-stage {
+      align-items: flex-start;
+    }
+
+    .evo-stage::before {
+      left: 23px;
+      top: 60px;
+    }
+
+    .evo-stage.omega .evo-number {
+      width: 58px;
+      height: 58px;
+      font-size: 22px;
+    }
+
+    .hit-effect-card,
+    .classification-box,
+    .corruption-block,
+    .dm-warning-box,
+    .badass-banner {
+      padding: 18px;
+    }
+
+    .badass-number {
+      font-size: 42px;
+    }
+
+    .danger-bar {
+      align-items: flex-start;
+    }
+
+    .danger-pips {
+      flex-wrap: wrap;
+    }
+
+    .lore-text {
+      font-size: 16px;
+      line-height: 1.75;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .section-title {
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .section-eyebrow {
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .property-line {
+      margin-bottom: 10px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .cover-sigma-stamp {
+      position: static;
+      margin-bottom: 18px;
+      transform: none;
+    }
+
+    .cover-classification {
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .cover-main-title {
+      font-size: clamp(30px, 15vw, 52px);
+    }
+
+    .section-title {
+      font-size: clamp(20px, 8vw, 30px);
+    }
+
+    .stat-row {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .class-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .property-line strong {
+      white-space: normal;
+    }
+
+    .page-footer {
+      padding: 20px 14px;
+      line-height: 1.8;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     COVER PAGE
+════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-sigma-stamp">CLASSIFIED: Σ-OMEGA</div>
+
+  <div class="cover-classification">Tribunal of Unwritten Laws · Forbidden Artifact Registry · Dossier No. 0047</div>
+
+  <!-- SVG cover illustration -->
+  <div class="cover-illustration">
+    <svg viewBox="0 0 500 440" xmlns="http://www.w3.org/2000/svg" width="100%">
+      <!-- background glow -->
+      <defs>
+        <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#8a3010" stop-opacity="0.5"/>
+          <stop offset="60%" stop-color="#3a1060" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="glowGold" cx="50%" cy="40%" r="40%">
+          <stop offset="0%" stop-color="#c9902a" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="softGlow">
+          <feGaussianBlur stdDeviation="6" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <rect width="500" height="440" fill="none"/>
+      <ellipse cx="250" cy="220" rx="220" ry="200" fill="url(#glow1)"/>
+      <ellipse cx="250" cy="180" rx="180" ry="140" fill="url(#glowGold)"/>
+
+      <!-- outer ring of bone/tech segments -->
+      <g opacity="0.5">
+        <circle cx="250" cy="220" r="190" fill="none" stroke="#4a2010" stroke-width="1" stroke-dasharray="8,4"/>
+        <circle cx="250" cy="220" r="180" fill="none" stroke="#3a1a08" stroke-width="0.5"/>
+      </g>
+
+      <!-- runic segments around outer -->
+      <g fill="none" stroke="#6a3010" stroke-width="0.8" opacity="0.7">
+        <path d="M250 32 L250 48"/>
+        <path d="M250 392 L250 408"/>
+        <path d="M62 220 L78 220"/>
+        <path d="M422 220 L438 220"/>
+        <!-- cardinal tick marks -->
+        <path d="M156 60 L162 72"/>
+        <path d="M344 60 L338 72"/>
+        <path d="M156 380 L162 368"/>
+        <path d="M344 380 L338 368"/>
+      </g>
+
+      <!-- The Gauntlet — Main Form -->
+      <!-- palm base -->
+      <rect x="155" y="220" width="190" height="140" rx="8" fill="#1a0d04" stroke="#5a2a10" stroke-width="2"/>
+      <!-- knuckle plate row -->
+      <rect x="160" y="220" width="180" height="35" rx="4" fill="#2a1408" stroke="#7a3a18" stroke-width="1.5"/>
+
+      <!-- Four finger joints (knuckle plates) -->
+      <g fill="#241008" stroke="#8a4018" stroke-width="1.2">
+        <rect x="168" y="225" width="34" height="24" rx="2"/>
+        <rect x="208" y="225" width="34" height="24" rx="2"/>
+        <rect x="248" y="225" width="34" height="24" rx="2"/>
+        <rect x="288" y="225" width="34" height="24" rx="2"/>
+      </g>
+
+      <!-- Mechanical claw fingers (4 main claws) -->
+      <!-- Finger 1 -->
+      <g filter="url(#softGlow)">
+        <rect x="172" y="170" width="26" height="62" rx="3" fill="#1e0c04" stroke="#6a3010" stroke-width="1.5"/>
+        <rect x="174" y="145" width="22" height="35" rx="3" fill="#180904" stroke="#5a2808" stroke-width="1"/>
+        <polygon points="176,145 196,145 185,108" fill="#c0724a" opacity="0.9" filter="url(#softGlow)"/>
+        <!-- serrations -->
+        <line x1="180" y1="118" x2="184" y2="125" stroke="#e08050" stroke-width="1"/>
+        <line x1="185" y1="112" x2="189" y2="119" stroke="#e08050" stroke-width="1"/>
+        <line x1="190" y1="116" x2="194" y2="123" stroke="#e08050" stroke-width="1"/>
+      </g>
+      <!-- Finger 2 -->
+      <g filter="url(#softGlow)">
+        <rect x="212" y="160" width="26" height="72" rx="3" fill="#1e0c04" stroke="#6a3010" stroke-width="1.5"/>
+        <rect x="214" y="132" width="22" height="38" rx="3" fill="#180904" stroke="#5a2808" stroke-width="1"/>
+        <polygon points="216,132 236,132 225,90" fill="#c0724a" opacity="0.9" filter="url(#softGlow)"/>
+        <line x1="220" y1="100" x2="224" y2="108" stroke="#e08050" stroke-width="1"/>
+        <line x1="225" y1="93" x2="229" y2="101" stroke="#e08050" stroke-width="1"/>
+        <line x1="230" y1="98" x2="234" y2="106" stroke="#e08050" stroke-width="1"/>
+      </g>
+      <!-- Finger 3 -->
+      <g filter="url(#softGlow)">
+        <rect x="252" y="162" width="26" height="70" rx="3" fill="#1e0c04" stroke="#6a3010" stroke-width="1.5"/>
+        <rect x="254" y="134" width="22" height="38" rx="3" fill="#180904" stroke="#5a2808" stroke-width="1"/>
+        <polygon points="256,134 276,134 265,92" fill="#c0724a" opacity="0.9" filter="url(#softGlow)"/>
+        <line x1="260" y1="102" x2="264" y2="110" stroke="#e08050" stroke-width="1"/>
+        <line x1="265" y1="95" x2="269" y2="103" stroke="#e08050" stroke-width="1"/>
+        <line x1="270" y1="100" x2="274" y2="108" stroke="#e08050" stroke-width="1"/>
+      </g>
+      <!-- Finger 4 -->
+      <g filter="url(#softGlow)">
+        <rect x="292" y="174" width="26" height="58" rx="3" fill="#1e0c04" stroke="#6a3010" stroke-width="1.5"/>
+        <rect x="294" y="150" width="22" height="34" rx="3" fill="#180904" stroke="#5a2808" stroke-width="1"/>
+        <polygon points="296,150 316,150 305,116" fill="#c0724a" opacity="0.9" filter="url(#softGlow)"/>
+        <line x1="300" y1="126" x2="304" y2="133" stroke="#e08050" stroke-width="1"/>
+        <line x1="305" y1="119" x2="309" y2="126" stroke="#e08050" stroke-width="1"/>
+        <line x1="310" y1="124" x2="314" y2="131" stroke="#e08050" stroke-width="1"/>
+      </g>
+
+      <!-- Thumb claw -->
+      <g filter="url(#softGlow)">
+        <rect x="135" y="238" width="24" height="55" rx="3" fill="#1e0c04" stroke="#6a3010" stroke-width="1.5" transform="rotate(-25,147,265)"/>
+        <polygon points="126,245 148,238 118,210" fill="#c0724a" opacity="0.9" transform="rotate(-15,130,228)"/>
+      </g>
+
+      <!-- Wrist plate -->
+      <rect x="165" y="348" width="170" height="40" rx="4" fill="#1a0a04" stroke="#5a2a10" stroke-width="1.5"/>
+      <rect x="175" y="354" width="150" height="28" rx="2" fill="#120804" stroke="#3a1808" stroke-width="1"/>
+
+      <!-- biological vein network on palm -->
+      <g fill="none" stroke="#7a3a18" stroke-width="1.2" opacity="0.6">
+        <path d="M185 280 Q200 260 220 280 Q240 300 260 275 Q280 250 300 275"/>
+        <path d="M200 290 Q220 310 250 300 Q275 290 290 305"/>
+        <path d="M210 310 Q235 295 260 310 Q280 322 295 315"/>
+      </g>
+
+      <!-- glowing biological orb in palm -->
+      <circle cx="250" cy="300" r="30" fill="none" stroke="#6a2808" stroke-width="1" opacity="0.4"/>
+      <circle cx="250" cy="300" r="20" fill="#2a0c04" stroke="#c0724a" stroke-width="1.5" opacity="0.8"/>
+      <circle cx="250" cy="300" r="10" fill="#7a3010" opacity="0.9"/>
+      <circle cx="250" cy="300" r="5" fill="#e08050" opacity="0.8" filter="url(#softGlow)"/>
+
+      <!-- Acid drip effects on claws -->
+      <g fill="#4a7a10" opacity="0.7">
+        <ellipse cx="185" cy="112" rx="3" ry="5"/>
+        <ellipse cx="225" cy="95" rx="3" ry="5"/>
+        <ellipse cx="265" cy="97" rx="3" ry="5"/>
+        <ellipse cx="305" cy="120" rx="2.5" ry="4"/>
+      </g>
+      <g fill="#2a5a08" opacity="0.5">
+        <ellipse cx="184" cy="122" rx="2" ry="7"/>
+        <ellipse cx="224" cy="104" rx="2" ry="8"/>
+        <ellipse cx="264" cy="107" rx="2" ry="7"/>
+      </g>
+
+      <!-- sinew/tendon lines -->
+      <g fill="none" stroke="#5a2a10" stroke-width="0.8" opacity="0.5">
+        <path d="M185 168 L185 220"/>
+        <path d="M225 155 L225 220"/>
+        <path d="M265 157 L265 220"/>
+        <path d="M305 170 L305 220"/>
+      </g>
+
+      <!-- corner ornaments -->
+      <g fill="none" stroke="#4a2010" stroke-width="1" opacity="0.6">
+        <path d="M30 30 L30 70 L70 30 Z" fill="none"/>
+        <path d="M470 30 L470 70 L430 30 Z" fill="none"/>
+        <path d="M30 410 L30 370 L70 410 Z" fill="none"/>
+        <path d="M470 410 L470 370 L430 410 Z" fill="none"/>
+        <line x1="30" y1="30" x2="70" y2="30"/>
+        <line x1="30" y1="30" x2="30" y2="70"/>
+        <line x1="470" y1="30" x2="430" y2="30"/>
+        <line x1="470" y1="30" x2="470" y2="70"/>
+        <line x1="30" y1="410" x2="70" y2="410"/>
+        <line x1="30" y1="410" x2="30" y2="370"/>
+        <line x1="470" y1="410" x2="430" y2="410"/>
+        <line x1="470" y1="410" x2="470" y2="370"/>
+      </g>
+
+      <!-- Label glyph at bottom -->
+      <text x="250" y="430" text-anchor="middle" font-family="'Cinzel Decorative', serif" font-size="13" fill="#5a2808" letter-spacing="6">L · I · M · E</text>
+    </svg>
+  </div>
+
+  <div class="cover-main-title">L.I.M.E.</div>
+  <div class="cover-subtitle-acronym">Living Integrated Mechanical Exponent</div>
+
+  <div class="cover-weapon-class">
+    <div class="cover-tag">Class: <span>Clawed Gauntlet</span></div>
+    <div class="cover-tag">Attribute: <span>Living Flesh</span></div>
+    <div class="cover-tag">Rarity: <span>Legendary Artifact</span></div>
+    <div class="cover-tag">Attunement: <span>Required (Bound)</span></div>
+  </div>
+
+  <div style="margin-top:30px; font-family:'Cinzel',serif; font-size:10px; letter-spacing:4px; color:var(--ink-pale); text-align:center; text-transform:uppercase;">
+    Classified by the Tribunal of Unwritten Laws · Year of the Sightless Eye
+  </div>
+  <div class="cover-divider-bottom"></div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     PAGE 1 — FORBIDDEN CLASSIFICATION
+════════════════════════════════════ -->
+<div class="page" style="background: linear-gradient(180deg, #0a0702 0%, #08050200 100%);">
+  <div class="section-header">
+    <span class="section-eyebrow">Official Tribunal Designation</span>
+    <h1 class="section-title">Forbidden Artifact Classification</h1>
+    <div class="ornament-line"><div class="ornament-diamond"></div></div>
+  </div>
+
+  <div class="classification-box">
+    <div class="class-grid">
+      <div class="class-item">
+        <span class="class-key">Designation</span>
+        <span class="class-value">Σ-CLASS FLESH ARTIFACT</span>
+      </div>
+      <div class="class-item">
+        <span class="class-key">Tribunal File No.</span>
+        <span class="class-value">TUL-0047-LIME</span>
+      </div>
+      <div class="class-item">
+        <span class="class-key">Containment Tier</span>
+        <span class="class-value">OMEGA-RESTRICTED (Destroy On Sight)</span>
+      </div>
+      <div class="class-item">
+        <span class="class-key">Classification Authority</span>
+        <span class="class-value">The Tribunal of Unwritten Laws</span>
+      </div>
+      <div class="class-item">
+        <span class="class-key">Known Hosts</span>
+        <span class="class-value">3 confirmed (2 deceased, 1 unaccounted for)</span>
+      </div>
+      <div class="class-item">
+        <span class="class-key">Origin Plane</span>
+        <span class="class-value">Unknown — possibly extraplanar biomass event</span>
+      </div>
+      <div class="class-item">
+        <span class="class-key">Artifact Alignment</span>
+        <span class="class-value">Chaotic Neutral (Neutral Evil tendencies)</span>
+      </div>
+      <div class="class-item">
+        <span class="class-key">Current Status</span>
+        <span class="class-value crimson">AT LARGE</span>
+      </div>
+    </div>
+    <div class="danger-bar">
+      <span class="danger-label">Danger Index</span>
+      <div class="danger-pips">
+        <div class="pip"></div><div class="pip"></div><div class="pip"></div>
+        <div class="pip"></div><div class="pip"></div><div class="pip"></div>
+        <div class="pip"></div><div class="pip"></div><div class="pip"></div>
+        <div class="pip empty"></div>
+      </div>
+      <span style="font-family:'Cinzel',serif;font-size:12px;color:var(--crimson-bright);letter-spacing:2px;">9 / 10</span>
+    </div>
+  </div>
+
+  <div class="lore-pullquote">
+    <p>"It does not merely wound. It remembers. Every host who wore it left a little more of themselves inside it — and it left far more of itself inside them. When we finally pried it from Archmagister Thol's ruined arm, the gauntlet was still flexing its fingers. He had been dead for three days."</p>
+    <cite>— Grand Inquisitor Maerath Voss, Tribunal Debrief Transcript 0047-C</cite>
+  </div>
+
+  <div class="lore-text">
+    The <strong>Living Integrated Mechanical Exponent</strong> — catalogued in whispered circles simply as L.I.M.E. — is not a weapon in any conventional sense. It is a <em>relationship</em>. A symbiosis forged in the intersection of flesh-craft sorcery and pre-Sundering biomechanical engineering, the gauntlet exists in a liminal state between tool, parasite, and predator. It does not tolerate inactive ownership. Those who put it on and refuse to fight find it finds its own reasons to make them.
+  </div>
+  <div class="lore-text">
+    The outer shell is an intricate lattice of corroded iron plates, ribbed with dark articulation joints that allow the fingers to move with inhuman precision. But beneath the metal — visible through cracks that breathe — is <em>something alive</em>. Warm. Pulsing. A subdermal lattice of flesh-and-sinew machinery that has never been fully mapped by any anatomist brave enough to study it. The two previous hosts who died were consumed from the inside. Their bones were found clean.
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     PAGE 2 — STAT BLOCK
+════════════════════════════════════ -->
+<div class="page" style="background: #0a0702;">
+  <div class="section-header">
+    <span class="section-eyebrow">Official 5th Edition Artifact Data</span>
+    <h1 class="section-title">Weapon Specification</h1>
+    <div class="ornament-line"><div class="ornament-diamond"></div></div>
+  </div>
+
+  <div class="stat-block">
+    <div class="stat-block-name">Living Integrated Mechanical Exponent</div>
+    <div class="stat-block-type"><em>Weapon (Clawed Gauntlet), Legendary Artifact (requires attunement — once attuned, the attunement cannot be voluntarily broken)</em></div>
+
+    <div class="property-line">
+      <strong>Damage:</strong> 2d8 + STR modifier slashing/necrotic (hybrid)
+    </div>
+    <div class="property-line">
+      <strong>Reach:</strong> 5 ft. (10 ft. at Stage III+) · <strong>Properties:</strong> Finesse, Light (Stage I–II), Heavy (Stage IV–V)
+    </div>
+    <div class="property-line">
+      <strong>Attribute:</strong> Living Flesh · <strong>Damage Type:</strong> Slashing + Necrotic
+    </div>
+
+    <div class="red-rule"></div>
+
+    <div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;color:var(--flesh);text-transform:uppercase;margin-bottom:12px;">
+      Stat Bonuses Granted to Attuned Wielder
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-cell">
+        <span class="stat-label">STR</span>
+        <span class="stat-value gold">+8</span>
+        <span class="stat-modifier">(+4 mod)</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label">DEX</span>
+        <span class="stat-value crimson">−4</span>
+        <span class="stat-modifier">(−2 mod)</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label">CON</span>
+        <span class="stat-value gold">+4</span>
+        <span class="stat-modifier">(+2 mod)</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label">INT</span>
+        <span class="stat-value gold">+6</span>
+        <span class="stat-modifier">(+3 mod)</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label">WIS</span>
+        <span class="stat-value gold">+6</span>
+        <span class="stat-modifier">(+3 mod)</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label">CHA</span>
+        <span class="stat-value gold">+8</span>
+        <span class="stat-modifier">(+4 mod)</span>
+      </div>
+    </div>
+
+    <div class="red-rule"></div>
+
+    <div class="property-line">
+      <strong>Biological Supremacy.</strong> You gain a +2 bonus to all attack rolls made with this weapon and to all ability checks, saving throws, and skill rolls that involve biological manipulation, flesh-shaping, anatomical knowledge, or living tissue.
+    </div>
+
+    <div class="red-rule"></div>
+
+    <div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;color:var(--flesh);text-transform:uppercase;margin:12px 0 16px;">
+      Hit Effects
+    </div>
+
+    <div class="hit-effect-card acid">
+      <span class="hit-effect-trigger">On Hit · No Action Required</span>
+      <div class="hit-effect-name">Flesh Corrosion</div>
+      <div class="hit-effect-text">
+        <span class="dc-badge">DC 16 CON</span>
+        The target's flesh begins to dissolve on contact. The target must make a <strong>DC 16 Constitution saving throw</strong>. On a failure, the creature's movement speed is reduced by <strong>(1d20 × 5) feet</strong> (minimum 0 ft.) as the corrosive flesh-acid eats into their musculature and tendons. This reduction lasts until the end of the target's next turn, at which point they may repeat the saving throw. On a success, the effect ends. On a failure, the speed loss persists until the start of your next turn. A creature's speed cannot be reduced below 0 by this effect. Creatures immune to acid damage are unaffected.
+      </div>
+    </div>
+
+    <div class="hit-effect-card paralysis">
+      <span class="hit-effect-trigger">On Critical Hit, or as Bonus Action on the same turn you land a hit</span>
+      <div class="hit-effect-name">Muscle Paralysis</div>
+      <div class="hit-effect-text">
+        <span class="dc-badge">DC 18 STR</span>
+        The gauntlet fires a burst of biomechanical nerve-pulse energy into the target's musculature. The target must succeed on a <strong>DC 18 Strength saving throw</strong> or be <strong>Paralyzed</strong> until the end of their next turn. Additionally, while Paralyzed by this effect, any ability check, attack roll, or saving throw that references the target's physical statistics instead uses <strong>your character's base statistics</strong> (before any L.I.M.E. bonuses) — the gauntlet overwrites their motor signal with your biological signature. Creatures with immunity to the Paralyzed condition are still affected if they have a flesh-based physiology (DM discretion).
+      </div>
+    </div>
+
+    <div class="red-rule"></div>
+    <div class="property-line">
+      <strong>Removal.</strong> After the gauntlet has been worn for 7 or more consecutive days, it cannot be removed by any means short of a <em>Wish</em> spell, the <em>Remove Curse</em> spell cast at 9th level, or a DC 30 Strength check (made with disadvantage). A failed removal attempt deals 4d10 necrotic damage to the wearer.
+    </div>
+    <div class="property-line">
+      <strong>Symbiotic Immunity.</strong> While attuned, you are immune to disease and have resistance to necrotic damage. The gauntlet continually heals non-magical wounds at a rate of 2 HP per round while you are below half your maximum HP.
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     PAGE 3 — BADASS FACTOR
+════════════════════════════════════ -->
+<div class="page" style="background: #08050100;">
+  <div class="section-header">
+    <span class="section-eyebrow">Special Passive Mechanic</span>
+    <h1 class="section-title">The Badass Factor</h1>
+    <div class="ornament-line"><div class="ornament-diamond"></div></div>
+  </div>
+
+  <div class="badass-banner">
+    <div class="badass-number">+50%</div>
+    <div class="badass-label">Badass Factor · Passive Constant</div>
+    <div class="badass-desc">The gauntlet doesn't just make you dangerous. It makes you <em>terrifying to behold.</em></div>
+  </div>
+
+  <div class="lore-text">
+    The Badass Factor is a persistent passive aura generated by the L.I.M.E. — a psychic field of raw biomechanical menace that the gauntlet continuously broadcasts. It cannot be suppressed. It cannot be concealed. Even beneath full plate armor, animals grow uneasy, children weep, and hardened soldiers find their swords heavier than they remembered.
+  </div>
+
+  <div class="stat-block" style="margin-top: 28px;">
+    <div class="stat-block-type"><em>The following effects are always active while the gauntlet is worn and attuned:</em></div>
+
+    <div class="property-line">
+      <strong>Intimidating Presence (Passive).</strong> All Charisma (Intimidation) checks are made with advantage and gain a +5 bonus. Creatures with a CR lower than your proficiency bonus automatically fail Charisma checks against you.
+    </div>
+    <div class="property-line">
+      <strong>Overcharged Damage Ceiling.</strong> All damage dice maxima are effectively multiplied by ×1.5 when you score a critical hit (e.g. a d8 that would cap at 8 now caps at 12). Round up. This applies to all damage sources while attuned.
+    </div>
+    <div class="property-line">
+      <strong>Fear Aura (1/Day).</strong> As a bonus action, you may activate the gauntlet's terror-broadcast. All creatures of your choice within 30 feet must succeed on a <strong>DC 18 Wisdom saving throw</strong> or become Frightened of you for 1 minute. A Frightened creature may repeat the save at the end of each of its turns. A creature that succeeds on its save is immune to this ability for 24 hours.
+    </div>
+    <div class="property-line">
+      <strong>The Dominant Hand.</strong> Your melee attack rolls with the L.I.M.E. always deal at minimum the average roll of your damage dice (rounded down) — even on the lowest possible dice result.
+    </div>
+    <div class="property-line">
+      <strong>Apex Silhouette.</strong> You count as one size category larger for the purposes of grappling, shoving, and all Strength-based contested checks. Creatures that see you for the first time must succeed on a DC 14 Wisdom saving throw or be Unsettled until the end of their next turn (they have disadvantage on attack rolls against creatures other than you).
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     PAGE 4 — LORE
+════════════════════════════════════ -->
+<div class="page" style="background: #0a0702;">
+  <div class="section-header">
+    <span class="section-eyebrow">History & Mythos</span>
+    <h1 class="section-title">Chronicle of the Flesh Engine</h1>
+    <div class="ornament-line"><div class="ornament-diamond"></div></div>
+  </div>
+
+  <div class="lore-text">
+    No smith forged the L.I.M.E. No archmage designed it. Academic consensus — such as it is, drawn from charred surviving pages of three separate destroyed research teams — suggests the gauntlet <em>grew itself</em> over a period of approximately three centuries within a sealed biological crucible somewhere in the Undercroft of Shulmaar. What triggered the initial event is unknown. What emerged from that crucible was not a weapon. It was a hunger that had taught itself to be useful.
+  </div>
+
+  <div class="lore-pullquote">
+    <p>"The gauntlet does not want to kill. Killing is merely a side effect of what it actually wants, which is to understand everything your body knows and to take that knowledge for its own. Your muscles remember every fight you've ever survived. L.I.M.E. wants that library."</p>
+    <cite>— Professor Aelindra Coss, Biomantic Research Institute (Posthumously)</cite>
+  </div>
+
+  <div class="lore-text">
+    The first confirmed host was a gladiator named Rask Uvori, who wore it for forty-one days before his colleagues noticed that his skin had begun to show subcutaneous movement that could not be explained by any known anatomy. On day forty-seven, he disappeared from his cell. The gauntlet was found six weeks later in the ruins of a village fourteen miles away. His bones were present. His muscles were not.
+  </div>
+  <div class="lore-text">
+    The second host, Archmagister Thol Denris, lasted twenty-two days and demonstrated incredible command of flesh-based magic before the gauntlet began to accelerate its integration. The Tribunal of Unwritten Laws recovered the artifact. Denris's arm was severed at the shoulder in the process. The gauntlet continued moving independently for eleven minutes after amputation.
+  </div>
+  <div class="lore-text">
+    The third host remains unaccounted for. All that is known is that they had it for at least sixty days before the Tribunal's last confirmed sighting — and that every tracking ward placed on the artifact went silent within hours of attunement. The gauntlet, it seems, had learned to hide.
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     PAGE 5 — EVOLUTION STAGES
+════════════════════════════════════ -->
+<div class="page" style="background: #080501;">
+  <div class="section-header">
+    <span class="section-eyebrow">Weapon Growth System</span>
+    <h1 class="section-title">The Sovereign Growth Tree</h1>
+    <div class="ornament-line"><div class="ornament-diamond"></div></div>
+  </div>
+
+  <div class="lore-text" style="margin-bottom: 32px;">
+    The L.I.M.E. is not static. It feeds on combat, on suffering, on biological data harvested from those it wounds and kills. As it feeds, it grows. Each stage of evolution permanently alters both the gauntlet and the host. These changes are irreversible. The Tribunal classified Stage IV and Stage V hosts as immediate containment priorities — not enemies to be fought, but <em>phenomena to be managed</em>.
+  </div>
+
+  <div class="evolution-tree">
+
+    <!-- Stage I -->
+    <div class="evo-stage">
+      <div class="evo-number">I</div>
+      <div class="evo-content">
+        <div class="evo-stage-name">Dormant Skin</div>
+        <div class="evo-flavor">"The gauntlet is learning you. Be still and let it work."</div>
+        <div class="evo-bonuses">
+          <div class="evo-bonus-pill">Base Stats Active</div>
+          <div class="evo-bonus-pill">2d8 Damage</div>
+          <div class="evo-bonus-pill">Flesh Corrosion</div>
+          <div class="evo-bonus-pill">Muscle Paralysis</div>
+        </div>
+        <div class="evo-ability">Full base stat block active from day one. The gauntlet is in its dormant survey phase — cataloguing the host's biology and building its internal map of their musculature.</div>
+        <div class="evo-requirement">Unlock: Attunement complete.</div>
+      </div>
+    </div>
+
+    <!-- Stage II -->
+    <div class="evo-stage">
+      <div class="evo-number">II</div>
+      <div class="evo-content">
+        <div class="evo-stage-name">Ravenous Sinew</div>
+        <div class="evo-flavor">"I can feel it thinking. I can feel it <em>hungry.</em>"</div>
+        <div class="evo-bonuses">
+          <div class="evo-bonus-pill">+1d6 Necrotic</div>
+          <div class="evo-bonus-pill">Corrosion DC +2</div>
+          <div class="evo-bonus-pill">Vein Network</div>
+        </div>
+        <div class="evo-ability">The gauntlet's biological sub-network merges with the host's circulatory system. <strong>Gain +1d6 necrotic bonus damage on all hits.</strong> Flesh Corrosion's DC increases to 18. Additionally, the gauntlet can now draw sustenance from necrotic kills: regain 1d8 HP whenever you reduce a creature to 0 HP with this weapon.</div>
+        <div class="evo-requirement">Unlock: Kill 20 creatures with the gauntlet, or wear it for 14 consecutive days.</div>
+      </div>
+    </div>
+
+    <!-- Stage III -->
+    <div class="evo-stage">
+      <div class="evo-number">III</div>
+      <div class="evo-content">
+        <div class="evo-stage-name">Apex Predator</div>
+        <div class="evo-flavor">"There's a fifth finger now. It wasn't there yesterday."</div>
+        <div class="evo-bonuses">
+          <div class="evo-bonus-pill">+2d6 Necrotic</div>
+          <div class="evo-bonus-pill">10 ft. Reach</div>
+          <div class="evo-bonus-pill">Extra Attack</div>
+          <div class="evo-bonus-pill">Tendril Strike</div>
+        </div>
+        <div class="evo-ability">A biological tendril claw erupts from the forearm plate, extending reach to <strong>10 feet</strong>. Damage increases to <strong>2d8 + 2d6 necrotic</strong>. You gain an additional attack when you take the Attack action. New ability — <strong>Tendril Snare:</strong> when a creature moves within 10 ft. of you, you may use your reaction to make a free attack against them with the tendril. On a hit, they are also Grappled (escape DC = your spell save DC or 15, whichever is higher).</div>
+        <div class="evo-requirement">Unlock: Land the Muscle Paralysis effect on 10 different creatures. The arm shows visible biomechanical modifications at this stage.</div>
+      </div>
+    </div>
+
+    <!-- Stage IV -->
+    <div class="evo-stage">
+      <div class="evo-number">IV</div>
+      <div class="evo-content">
+        <div class="evo-stage-name">Godflesh Protocol</div>
+        <div class="evo-flavor">"The host and the gauntlet are no longer meaningfully distinct entities."</div>
+        <div class="evo-bonuses">
+          <div class="evo-bonus-pill">+3d8 Necrotic</div>
+          <div class="evo-bonus-pill">Petrification Option</div>
+          <div class="evo-bonus-pill">Flesh Reshape</div>
+          <div class="evo-bonus-pill">Nightmare Form</div>
+        </div>
+        <div class="evo-ability">Total biological integration. <strong>Damage: 2d10 + 3d8 necrotic.</strong> Muscle Paralysis can now optionally inflict <strong>Petrification</strong> instead of Paralysis (same DC). New ability — <strong>Flesh Reshape (3/Day):</strong> as an action, reshape the tissue of a creature you are grappling, imposing a permanent −2 to one of their ability scores (your choice). <strong>Nightmare Form (1/Day):</strong> transform for 1 minute — you gain 60 ft. tremorsense, all melee attacks become reach 15 ft., and any creature that starts their turn within 10 ft. of you takes 2d6 necrotic damage automatically. You are recognized as a Monstrosity for the duration.</div>
+        <div class="evo-requirement">Unlock: Absorb 5 creatures killed by the gauntlet into Flesh Puppet form (see Corruption Mechanics). Your forearm is now entirely replaced by biological-mechanical hybrid tissue.</div>
+      </div>
+    </div>
+
+    <!-- Stage V — OMEGA -->
+    <div class="evo-stage omega">
+      <div class="evo-number">Ω</div>
+      <div class="evo-content">
+        <div class="evo-stage-name">The Sovereign Wound</div>
+        <div class="evo-flavor">"No longer a weapon. No longer a host. Something else entirely has been born."</div>
+        <div class="evo-bonuses">
+          <div class="evo-bonus-pill gold">All Stats ×2</div>
+          <div class="evo-bonus-pill gold">Autonomous Strike</div>
+          <div class="evo-bonus-pill gold">Flesh God Protocol</div>
+          <div class="evo-bonus-pill gold">Permanent Aura</div>
+        </div>
+        <div class="evo-ability">The merger is complete. All of L.I.M.E.'s stat bonuses are doubled (STR +16, DEX −8, CON +8, INT +12, WIS +12, CHA +16). <strong>Damage: 3d12 + 4d10 necrotic.</strong> The gauntlet gains true sentience and acts as a partner, not a tool. <strong>Autonomous Strike:</strong> at the start of each of your turns, the gauntlet makes one free attack of its own against a creature within reach (your action is unaffected). <strong>Flesh God Protocol (1/Week):</strong> permanently absorb a slain creature into the gauntlet's biological matrix — you gain all of their racial traits and one of their class features for 30 days. <strong>Fear Aura</strong> becomes permanent and extends to 60 ft. (DC 22). Creatures of CR 10 or lower that fail the save are automatically Frightened for 24 hours. You no longer require food, water, or sleep — the gauntlet sustains you.</div>
+        <div class="evo-requirement crimson">Unlock: Survive wearing the gauntlet for 90 consecutive days. The Tribunal's standing order for Stage V hosts is immediate elimination. You are no longer considered a creature by the Tribunal. You are a <em>containment scenario.</em></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     PAGE 6 — ENEMY CORRUPTION MECHANICS
+════════════════════════════════════ -->
+<div class="page" style="background: #0a0702;">
+  <div class="section-header">
+    <span class="section-eyebrow">The Gauntlet's Legacy System</span>
+    <h1 class="section-title">Enemy Corruption Mechanics</h1>
+    <div class="ornament-line"><div class="ornament-diamond"></div></div>
+  </div>
+
+  <div class="lore-text">
+    Death at the hands of L.I.M.E. is rarely a clean ending. The gauntlet does not simply wound and kill — it <em>claims</em>. The biological data of every creature it destroys is processed, indexed, and partially preserved within its growing flesh-matrix. Under the right conditions, this stored data rises again in a form that serves only one master.
+  </div>
+
+  <!-- Corruption 1 -->
+  <div class="corruption-block">
+    <div class="corruption-title">Corruption Mechanic I · On Kill</div>
+    <div class="corruption-name">The Rising Dead — Flesh Puppet Protocol</div>
+    <div class="corruption-text">
+      When the gauntlet reduces a creature to 0 HP, that creature must make a <strong>DC 20 Constitution saving throw</strong> (made at disadvantage if the killing blow dealt necrotic damage). On a failure, the creature does not immediately die. After <strong>1d4 rounds</strong>, the creature rises as a <strong>Flesh Puppet</strong> under the wielder's complete mental control, retaining all of its original statistics but gaining the <em>Corrupted</em> template. There is no upper limit to the number of Flesh Puppets a wielder can control simultaneously. Creatures that succeed on this saving throw die normally.
+    </div>
+    <div class="puppet-stat-block">
+      <p><strong>Corrupted Template (added to base creature):</strong> Immunity to the Frightened and Charmed conditions. Immunity to poison damage and the poisoned condition. +2 to all attack rolls. −4 to all Dexterity checks (the flesh is imperfect). The creature does not require air, food, or water. The creature cannot be targeted by spells that rely on the creature's own will (e.g. <em>Dominate Monster</em>, <em>Charm Person</em>). When the Flesh Puppet is reduced to 0 HP, it explodes in a burst of corrosive biological matter — all creatures within 10 ft. must make a DC 15 Dexterity saving throw or take 3d6 acid damage.</p>
+    </div>
+  </div>
+
+  <!-- Corruption 2 -->
+  <div class="corruption-block">
+    <div class="corruption-title">Corruption Mechanic II · Environmental</div>
+    <div class="corruption-name">The Spreading Wound — Biological Contamination</div>
+    <div class="corruption-text">
+      Any location where the L.I.M.E. has been worn for more than 24 continuous hours becomes subtly contaminated. Plants twist. Animals behave strangely. Water tastes of copper. After 72 hours of continuous presence, the area within 60 feet of where the wielder sleeps becomes <strong>Corrupted Ground</strong>. While on Corrupted Ground: the wielder regains 5 HP at the start of each of their turns; enemies have disadvantage on saving throws against the Flesh Corrosion and Muscle Paralysis effects; and any creature that dies within the area automatically rises as a Flesh Puppet without a saving throw. Corrupted Ground persists for 30 days after the wielder departs. It cannot be cleared except by <em>Hallow</em> or <em>Forbiddance</em>.
+    </div>
+  </div>
+
+  <!-- Corruption 3 -->
+  <div class="corruption-block">
+    <div class="corruption-title">Corruption Mechanic III · Apex Threat</div>
+    <div class="corruption-name">Flesh Cascade — The Contagion Event</div>
+    <div class="corruption-text">
+      Once the wielder reaches <strong>Stage IV or higher</strong> of the Sovereign Growth Tree, any Flesh Puppet they control that reduces another creature to 0 HP triggers a secondary DC 18 Constitution saving throw on that new creature. On a failure, that creature also rises as a Flesh Puppet. This chain reaction has a maximum cascade depth of 3 (Puppets of Puppets of Puppets) before the signal degrades. A single battle could theoretically produce 27 Flesh Puppets from 3 slain enemies and their cascade victims. The Tribunal notes this is how the third confirmed host disappeared from their records — their last known location contained evidence of a cascade event involving approximately 340 bodies.
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     PAGE 7 — DM NOTES & BALANCE
+════════════════════════════════════ -->
+<div class="page" style="background: #080501;">
+  <div class="section-header">
+    <span class="section-eyebrow">For the Dungeon Master's Eyes Only</span>
+    <h1 class="section-title">Balance Notes & Campaign Guidance</h1>
+    <div class="ornament-line"><div class="ornament-diamond"></div></div>
+  </div>
+
+  <div class="dm-warning-box">
+    <div class="dm-text">This artifact is deliberately powerful. It is balanced not by limiting numbers, but by consequences — political, physical, and existential. The gauntlet should feel godlike in the hand. The cost of wielding it should feel equally godlike. Read all notes before introducing it to your campaign.</div>
+  </div>
+
+  <h2 style="font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--bone);letter-spacing:3px;text-transform:uppercase;margin:32px 0 16px;">Balance Philosophy</h2>
+
+  <div class="stat-block" style="margin-top:0;">
+    <div class="stat-block-type"><em>The L.I.M.E. is balanced through the following built-in counterweights:</em></div>
+    <div class="property-line"><strong>The DEX Penalty.</strong> −4 to Dexterity is savage. Armor class suffers. Initiative suffers. Dexterity saving throws suffer. This creates a distinct combat identity: the wielder is a terrifying offensive powerhouse who cannot simply dodge out of danger. They must take hits. Design encounters that exploit this.</div>
+    <div class="property-line"><strong>The Attunement Lock.</strong> After 7 days, voluntary removal is impossible. This is narrative balance — the player has surrendered agency over this particular choice. Use this.</div>
+    <div class="property-line"><strong>The Faction Response.</strong> The Tribunal of Unwritten Laws is real, active, and well-funded. Once the player is identified as a L.I.M.E. host, they become a target. Inquisitors, bounty hunters, and ex-hosts who barely survived will come for them. The weapon makes them powerful. It also makes them <em>famous</em> in the worst possible way.</div>
+    <div class="property-line"><strong>The Escalating Transformation.</strong> At Stage III, NPCs begin to visibly react with fear and hostility. At Stage IV, the player's arm is no longer their arm. At Stage V, the player is mechanically post-human. This should create genuine roleplay weight — who are they still, after this?</div>
+    <div class="property-line"><strong>The Gauntlet's Will.</strong> At Stage V, the gauntlet has its own intelligence and its own goals. It will resist actions it disagrees with. When the wielder tries to do something the gauntlet finds counterproductive (hiding, surrendering, letting enemies live), have the wielder make a DC 15 Wisdom saving throw. On a failure, the gauntlet acts of its own volition on their turn.</div>
+  </div>
+
+  <h2 style="font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--bone);letter-spacing:3px;text-transform:uppercase;margin:32px 0 16px;">DM Toolkit</h2>
+
+  <ul class="dm-list">
+    <li><strong>Foreshadowing hooks:</strong> Other NPCs who survived brief contact with the gauntlet — former researchers, soldiers who touched it briefly — should exhibit lingering symptoms. Twitching fingers. Dreams of flesh. Let the player see where this road leads before they choose to walk it.</li>
+    <li><strong>The Tribunal Arc:</strong> Consider building a full Tribunal campaign thread. Grand Inquisitor Voss, file No. 0047-C, has been hunting the artifact for eleven years. They are brilliant, morally grey, and deeply tired. A confrontation with them is one of the most interesting conversations the player will ever have.</li>
+    <li><strong>The Third Host:</strong> The unaccounted-for third host is an extraordinary campaign mystery. Consider making them a villain — or, more dangerously, making them a potential ally who is more gauntlet than person at this point.</li>
+    <li><strong>Corruption Ground Events Table (d6):</strong> (1) Flowers in the area bloom black. (2) Animals flee within 200 ft. (3) A dead creature in the area twitches once. (4) A travelling merchant mentions people are talking about "the hand." (5) A Tribunal scout is found watching the area from a distance. (6) A humanoid corpse within the area is missing its musculature.</li>
+    <li><strong>Resist the nerf reflex:</strong> This weapon is supposed to be terrifying. Let it be. The player has accepted massive narrative consequences by wearing it. Honor the bargain both ways.</li>
+    <li><strong>The Endgame:</strong> If the player reaches Stage V and completes the Flesh God Protocol, consider making them the campaign's final boss for another group. The L.I.M.E. was always going to consume its host. The host may have simply consumed the L.I.M.E. first. Or vice versa. No one is entirely sure.</li>
+  </ul>
+
+  <div class="dm-warning-box" style="margin-top:32px;border-color:var(--crimson);">
+    <div class="dm-text"><strong class="crimson">CRITICAL NOTE:</strong> The gauntlet is not a curse and should not be treated like one. The wielder genuinely becomes more powerful. The consequences are structural, narrative, and social — not just mechanical punishments. If you play it as simply a trap, you rob the player of one of the most interesting choices a D&D character can make. Play it as a genuine trade. Let them feel the power. Let them feel the cost. Let them decide, at every stage, whether it was worth it.</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     FINAL FOOTER
+════════════════════════════════════ -->
+<div class="page-footer">
+  <div style="margin-bottom:12px;">
+    <svg viewBox="0 0 300 20" width="200" style="display:block;margin:0 auto 12px;">
+      <line x1="0" y1="10" x2="130" y2="10" stroke="#4a2010" stroke-width="0.5"/>
+      <rect x="143" y="6" width="8" height="8" fill="#4a2010" transform="rotate(45 147 10)"/>
+      <line x1="160" y1="10" x2="300" y2="10" stroke="#4a2010" stroke-width="0.5"/>
+      <rect x="127" y="6" width="8" height="8" fill="#1a0a04" stroke="#4a2010" stroke-width="0.5" transform="rotate(45 131 10)"/>
+    </svg>
+  </div>
+  L.I.M.E. · Living Integrated Mechanical Exponent · Tribunal of Unwritten Laws Registry · File TUL-0047
+  <br><br>
+  This document is classified Σ-OMEGA. Unauthorized possession constitutes a Category One Infraction.
+  <br>All information herein is provided for Dungeon Master use only. Adaptation for 5th Edition Dungeons & Dragons.
+  <br><br>
+  <span style="color:var(--flesh-dark);letter-spacing:2px;">The gauntlet remembers. So should you.</span>
+</div>
+
+</body>
+</html>
